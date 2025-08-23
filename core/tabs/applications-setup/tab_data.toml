@@ -6,7 +6,7 @@ name = "Developer Tools"
 [[data.entries]]
 name = "Github CLI"
 description = "GitHub cli will install the gh and git cli to intract with github and also run workflows"
-script = "developer-tools/githubdesktop.sh"
+script = "developer-tools/githubTools.sh"
 task_list = "I"
 
 [[data.entries]]
