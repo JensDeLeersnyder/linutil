@@ -1,4 +1,5 @@
 #!/bin/sh -e
+# TODO: implement own ssh script
 
 . ../common-script.sh
 

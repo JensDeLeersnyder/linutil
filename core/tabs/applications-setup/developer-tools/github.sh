@@ -1,5 +1,5 @@
 #!/bin/sh -e
-
+# TODO: change this script to use git and gh instad of gh desktop
 . ../../common-script.sh
 
 installGithubDesktop() {
