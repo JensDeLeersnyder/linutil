@@ -1,8 +1,4 @@
 #!/bin/sh -e
-# TODO: change this script to use git and gh instad of gh desktop
-# TODO: dont forget
-#  git config --global user.name "JensDeLeersnyder"
-# git config --global user.email "jensdeleersnijder@gmail.com"
 . ../../common-script.sh
 
 installGithubTools() {
