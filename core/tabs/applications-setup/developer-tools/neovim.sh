@@ -4,13 +4,13 @@
 
 gitpath="$HOME/.local/share/neovim"
 
-cloneNeovim() {
+installNvChad() {
     # Check if the dir exists before attempting to clone into it.
     if [ -d "$gitpath" ]; then
         rm -rf "$gitpath"
     fi
     mkdir -p "$HOME/.local/share" # Only create the dir if it doesn't exist.
-    cd "$HOME" && git clone https://github.com/ChrisTitusTech/neovim.git "$HOME/.local/share/neovim"
+    cd "$HOME" && git clone https://github.com/NvChad/starter "$HOME/.config/nvim"
 }
 
 installNeovim() {
@@ -22,9 +22,15 @@ installNeovim() {
             ;;
         apt-get|nala)
             "$ESCALATION_TOOL" "$PACKAGER" install -y ripgrep fd-find python3-venv luarocks golang-go shellcheck git
-            curl -sSLo /tmp/nvim.appimage https://github.com/neovim/neovim/releases/latest/download/nvim.appimage
-            chmod u+x /tmp/nvim.appimage
-            "$ESCALATION_TOOL" mv /tmp/nvim.appimage /usr/local/bin/nvim
+            printf "%b\n" "${YELLOW}Installing Neovim...${RC}"
+            # Download and extract in /tmp
+            curl -sSLo /tmp/nvim-linux-x86_64.tar.gz https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
+            tar xzvf /tmp/nvim-linux-x86_64.tar.gz -C /tmp/
+            # Move to /usr/local (requires sudo)
+            "$ESCALATION_TOOL" rm -rf /usr/local/nvim-linux-x86_64
+            "$ESCALATION_TOOL" mv /tmp/nvim-linux-x86_64 /usr/local/
+            # Symlink binary
+            "$ESCALATION_TOOL" ln -sf /usr/local/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
             ;;
         dnf)
             "$ESCALATION_TOOL" "$PACKAGER" install -y neovim ripgrep fzf python3-virtualenv luarocks golang ShellCheck git
@@ -57,15 +63,7 @@ backupNeovimConfig() {
     rm -rf "$HOME/.config/nvim"
 }
 
-linkNeovimConfig() {
-    printf "%b\n" "${YELLOW}Linking Neovim configuration files...${RC}"
-    mkdir -p "$HOME/.config/nvim"
-    ln -s "$gitpath/titus-kickstart/"* "$HOME/.config/nvim/" # Wild card is used here to link all contents of titus-kickstart.
-}
-
 checkEnv
 checkEscalationTool
 installNeovim
-cloneNeovim
-backupNeovimConfig
-linkNeovimConfig
+installNvChad
