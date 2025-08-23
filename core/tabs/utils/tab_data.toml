@@ -25,12 +25,6 @@ name = "Remove User From Groups"
 script = "user-account-manager/remove_from_group.sh"
 
 [[data]]
-name = "Numlock on Startup"
-description = "This utility is designed to enable Num Lock at boot, rather than within desktop environments like KDE or GNOME"
-script = "numlock.sh"
-task_list = "PFM SS"
-
-[[data]]
 name = "Service Manager"
 description = "This utility is designed to manage services in your system"
 script = "service-control.sh"
