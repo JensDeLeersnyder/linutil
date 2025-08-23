@@ -18,5 +18,5 @@ This command configures neovim with nvchad
 
 ### User Account Manager
 
-- **SSH Commands**: This utility is designed easly add ssh config
+- **SSH Commands**: This utility is designed easily add ssh config
 
